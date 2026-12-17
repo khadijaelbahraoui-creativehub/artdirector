@@ -79,13 +79,33 @@ body{margin:0}
 
 
 /* photography and clearer positioning */
-.photo-intro{max-width:760px;padding:clamp(22px,4vw,42px);background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.photo-lead{font-family:var(--display);font-size:clamp(22px,3.4vw,34px);line-height:1.2;letter-spacing:.035em;text-transform:uppercase;color:var(--mauve);margin:0 0 14px}
-.photo-intro p:not(.photo-lead){max-width:62ch;margin:0 0 18px;color:var(--muted)}
-.photo-contact{display:inline-flex;gap:10px;align-items:center;text-decoration:none;text-transform:uppercase;font-size:11px;letter-spacing:.13em;border-bottom:1px solid var(--mauve);padding-bottom:5px;color:var(--fg)}
 .about-specialties{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 .about-specialties strong{color:var(--mauve);font-weight:500}
 @media(max-width:760px){header{align-items:flex-start}nav{gap:10px 14px;flex-wrap:wrap} .wrap{gap:42px}}
+
+/* photography gallery */
+.ph-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.ph-filters button{font:inherit;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.ph-filters button.on{background:var(--mauve);border-color:var(--mauve);color:var(--bg)}
+.ph-grid{columns:3 260px;column-gap:18px}
+.ph{break-inside:avoid;margin:0 0 22px}
+.ph[hidden]{display:none}
+.ph-open{display:block;width:100%;padding:0;border:0;background:var(--slot);border-radius:6px;overflow:hidden;cursor:zoom-in}
+.ph-open img{display:block;width:100%;height:auto;transition:transform .5s ease,opacity .3s}
+.ph-open:hover img{transform:scale(1.025)}
+.ph figcaption{margin-top:8px;display:flex;flex-direction:column;gap:2px}
+.ph .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve);font-weight:500}
+.ph .what{font-size:13px;color:var(--muted)}
+.ph .credit,.lb .credit{display:block;font-style:normal;font-size:12px;margin-top:3px;opacity:.85}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.open{display:flex}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:4px}
+.lb figcaption{color:#e7dec7;font-size:13px;text-align:center;max-width:60ch}
+.lb figcaption .tag{display:block;color:#e9c9c3;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.lb button{position:absolute;background:none;border:1px solid rgba(231,222,199,.5);color:#e7dec7;border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .prev{left:12px;top:50%;margin-top:-22px}.lb .next{right:12px;top:50%;margin-top:-22px}
+@media(max-width:760px){.lb{padding:56px 10px}.lb .prev,.lb .next{top:auto;bottom:14px;margin:0}.lb .prev{left:calc(50% - 54px)}.lb .next{right:calc(50% - 54px)}}
 </style>
 </head>
 <body>
@@ -191,11 +211,67 @@ body{margin:0}
   </section>
 
   <section id="photography" aria-labelledby="photo-h">
-    <div class="sec-head"><h2 id="photo-h">Photography</h2><p>A second way of telling stories — through people, places, movement and detail.</p></div>
-    <div class="photo-intro">
-      <p class="photo-lead">Portraits · Fashion &amp; editorial · Sport &amp; outdoor · Lifestyle · Travel</p>
-      <p>I am developing this section into a curated selection of still images. For now, I would be happy to share a photography portfolio or selected work on request.</p>
-      <a class="photo-contact" href="mailto:info.kadiseye@gmail.com?subject=Photography%20portfolio%20request">Request photography portfolio <span aria-hidden="true">↗</span></a>
+    <div class="sec-head"><h2 id="photo-h">Photography</h2><p>A second way of telling stories: people, places, movement and detail.</p></div>
+    <div class="ph-filters" role="group" aria-label="Filter photos">
+      <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="sport" aria-pressed="false">Sport &amp; outdoor</button>
+      <button type="button" data-f="editorial" aria-pressed="false">Fashion &amp; editorial</button>
+      <button type="button" data-f="landscape" aria-pressed="false">Landscape</button>
+      <button type="button" data-f="travel" aria-pressed="false">Travel</button>
+    </div>
+    <div class="ph-grid">
+      <figure class="ph" data-cat="sport">
+        <button type="button" class="ph-open" data-full="photos/sport-scott-rider.jpg" aria-label="Open photo: Sport and outdoor · SCOTT spec"><img src="photos/thumbs/sport-scott-rider.jpg" alt="Rider on a SCOTT mountain bike adjusting her sunglasses, rocky alpine slope behind" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Sport &amp; outdoor · SCOTT spec</span><span class="what">Gravel rider at 2,350 m above Saas-Fee. Personal project, not commissioned by SCOTT.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="landscape">
+        <button type="button" class="ph-open" data-full="photos/landscape-autumn-dusk.jpg" aria-label="Open photo: Landscape · Saas valley"><img src="photos/thumbs/landscape-autumn-dusk.jpg" alt="Golden larch forest and mountain peaks under an orange and violet sunset sky" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Landscape · Saas valley</span><span class="what">Larch forest turning gold under an autumn sky at dusk.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="editorial">
+        <button type="button" class="ph-open" data-full="photos/editorial-pump-cover.jpg" aria-label="Open photo: Fashion and editorial · PUMP Magazine"><img src="photos/thumbs/editorial-pump-cover.jpg" alt="Magazine page: model with pink hair clips and teal bow, Milan street behind" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Fashion &amp; editorial · PUMP Magazine</span><span class="what">“Luxury Industries”, street editorial in Milan. <em class="credit">Role: assisted on creative direction · Photo: Anastasia Klymiv</em></span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="travel">
+        <button type="button" class="ph-open" data-full="photos/travel-road-saas-grund.jpg" aria-label="Open photo: Travel · Saas-Grund"><img src="photos/thumbs/travel-road-saas-grund.jpg" alt="Empty mountain road between larches leading to a pointed peak at sunrise" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Travel · Saas-Grund</span><span class="what">Early light at the valley road towards Visp.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="sport">
+        <button type="button" class="ph-open" data-full="photos/sport-scott-portrait.jpg" aria-label="Open photo: Sport and outdoor · SCOTT spec"><img src="photos/thumbs/sport-scott-portrait.jpg" alt="Cyclist in lilac jersey and white helmet looking sideways, alpine slope behind" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Sport &amp; outdoor · SCOTT spec</span><span class="what">Portrait on the trail, white helmet and mirrored lenses.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="travel">
+        <button type="button" class="ph-open" data-full="photos/travel-saas-fee-village.jpg" aria-label="Open photo: Travel · Saas-Fee"><img src="photos/thumbs/travel-saas-fee-village.jpg" alt="Chalets and a curving stone wall in Saas-Fee at blue hour, glaciers above" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Travel · Saas-Fee</span><span class="what">Blue hour in the village, lights coming on below the glaciers.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="editorial">
+        <button type="button" class="ph-open" data-full="photos/editorial-pump-duomo.jpg" aria-label="Open photo: Fashion and editorial · PUMP Magazine"><img src="photos/thumbs/editorial-pump-duomo.jpg" alt="Magazine page: model in teal coat sitting on a concrete barrier by a brick palazzo" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Fashion &amp; editorial · PUMP Magazine</span><span class="what">Duomo, Milan. De Santis by Martin Alvarez. <em class="credit">Role: assisted on creative direction · Photo: Anastasia Klymiv</em></span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="landscape">
+        <button type="button" class="ph-open" data-full="photos/landscape-glacier-stream.jpg" aria-label="Open photo: Landscape · Saas-Fee"><img src="photos/thumbs/landscape-glacier-stream.jpg" alt="Turquoise glacial stream across a pebble plain with pine forest and peaks" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Landscape · Saas-Fee</span><span class="what">Glacier stream running through the valley floor.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="sport">
+        <button type="button" class="ph-open" data-full="photos/sport-trail-rider.jpg" aria-label="Open photo: Sport and outdoor · Mountain bike"><img src="photos/thumbs/sport-trail-rider.jpg" alt="Mountain biker stopped on a gravel road between larches facing snowy peaks" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Sport &amp; outdoor · Mountain bike</span><span class="what">Pause on the forest road, glaciers ahead.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="landscape">
+        <button type="button" class="ph-open" data-full="photos/landscape-alpine-hut.jpg" aria-label="Open photo: Landscape · Valais"><img src="photos/thumbs/landscape-alpine-hut.jpg" alt="Wooden alpine hut in a rocky valley under dramatic clouds and dark peaks" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Landscape · Valais</span><span class="what">Alpine hut beneath the moraine, late summer.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="sport">
+        <button type="button" class="ph-open" data-full="photos/sport-scott-profile.jpg" aria-label="Open photo: Sport and outdoor · SCOTT spec"><img src="photos/thumbs/sport-scott-profile.jpg" alt="Profile of a cyclist in white helmet and purple sunglasses with glacier behind" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Sport &amp; outdoor · SCOTT spec</span><span class="what">Profile against the glacier, braid and mirrored lenses.</span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="editorial">
+        <button type="button" class="ph-open" data-full="photos/editorial-pump-detail.jpg" aria-label="Open photo: Fashion and editorial · PUMP Magazine"><img src="photos/thumbs/editorial-pump-detail.jpg" alt="Magazine page: close-up of legs in fishnet tights and red heels under a teal coat" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Fashion &amp; editorial · PUMP Magazine</span><span class="what">Detail: fishnets, glitter socks and red heels. <em class="credit">Role: assisted on creative direction · Photo: Anastasia Klymiv</em></span></figcaption>
+      </figure>
+      <figure class="ph" data-cat="travel">
+        <button type="button" class="ph-open" data-full="photos/travel-saas-fee-night.jpg" aria-label="Open photo: Travel · Saas-Fee"><img src="photos/thumbs/travel-saas-fee-night.jpg" alt="Saas-Fee street at night with snow-covered roof and moonlit mountain face" loading="lazy" decoding="async"></button>
+        <figcaption><span class="tag">Travel · Saas-Fee</span><span class="what">Winter night, snow on the roofs and moonlit peaks.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -237,6 +313,34 @@ document.querySelectorAll('.slot[data-yt]').forEach(function(el){
   el.addEventListener('click',load,{once:true});
   el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); load(); } });
 });
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="x" aria-label="Close">×</button>
+  <button type="button" class="prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="next" aria-label="Next photo">›</button>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.ph-filters button'), figs=[].slice.call(document.querySelectorAll('.ph'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.f; figs.forEach(function(el){el.hidden=!(f==='all'||el.dataset.cat===f)});
+  })});
+  var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('figcaption'), cur=0, last=null;
+  function vis(){return figs.filter(function(el){return !el.hidden})}
+  function show(i){var v=vis(); cur=(i+v.length)%v.length; var el=v[cur], b=el.querySelector('.ph-open');
+    img.src=b.dataset.full; img.alt=el.querySelector('img').alt; cap.innerHTML=el.querySelector('figcaption').innerHTML;}
+  figs.forEach(function(el){el.querySelector('.ph-open').addEventListener('click',function(){
+    last=this; show(vis().indexOf(el)); lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.x').focus();})});
+  function close(){lb.classList.remove('open'); document.body.style.overflow=''; img.src=''; if(last) last.focus();}
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.prev').addEventListener('click',function(){show(cur-1)});
+  lb.querySelector('.next').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb) close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1);});
+})();
 </script>
 </body>
 </html>
